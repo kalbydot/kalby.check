@@ -1,0 +1,23 @@
+name: Wrong or unhelpful verdict
+description: The check said something about a site that isn't right
+labels: [verdict]
+body:
+  - type: input
+    id: url
+    attributes: { label: Page you ran it on, description: A public URL if possible. Leave blank if private. }
+  - type: dropdown
+    id: got
+    attributes:
+      label: What the panel said
+      options: [Disclosure found, No disclosure found, Unclear disclosure, "Widget found, but its text is sealed off", No chat widget found on this page, Kalby Disclose is installed, No panel appeared]
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What it should have said, and why }
+    validations: { required: true }
+  - type: input
+    id: vendor
+    attributes: { label: Chat vendor (if you know it) }
+  - type: input
+    id: browser
+    attributes: { label: Browser and version }

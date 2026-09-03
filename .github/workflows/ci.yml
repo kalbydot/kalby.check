@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Lint (syntax + ES5)
+        run: npm run lint
+
+      - name: Page must match source
+        # index.html embeds the built bookmarklet. If someone edits src/ and
+        # forgets `npm run build`, the page would ship the old code.
+        run: npm run check
+
+      - name: Scenarios (runs the shipped bookmarklet, asserts zero network requests)
+        run: npm test
+
+      - name: Report size
+        run: |
+          npm run build
+          echo "bookmarklet: $(wc -c < dist/bookmarklet.url.txt) chars, minified $(wc -c < dist/kalby-check.min.js) bytes" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: No runtime dependencies
+        run: |
+          DEPS=$(node -p "Object.keys(require('./package.json').dependencies||{}).length")
+          test "$DEPS" = "0" || { echo "::error::runtime dependency added"; exit 1; }

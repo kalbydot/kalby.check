@@ -1,0 +1,12 @@
+name: Missing disclosure phrasing
+description: A way of saying "you are talking to an AI" in an EU language that the check doesn't recognise
+labels: [language]
+body:
+  - type: input
+    id: lang
+    attributes: { label: Language }
+    validations: { required: true }
+  - type: textarea
+    id: phrases
+    attributes: { label: Phrasing(s), description: One per line, exactly as a chat widget would show them. Say whether each is a clear disclosure or a weak hint like "virtual assistant". }
+    validations: { required: true }

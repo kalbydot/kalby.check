@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>kalby. check — is your AI notice there?</title>
+<meta name="description" content="Check your own website for the EU AI Act Article 50 disclosure. Runs entirely in your browser; nothing is sent anywhere.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#181818; --graphite:#2e2f2f; --paper:#f9f9f8; --red:#db3846;
+  --muted:#706f6b; --line:rgba(24,24,24,.12);
+  --font:"Work Sans","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+[data-theme="dark"]{ --ink:#f9f9f8; --graphite:#c8c8c4; --paper:#181818;
+  --muted:#8f8f8a; --line:rgba(249,249,248,.12); }
+@media (prefers-color-scheme:dark){ [data-theme="auto"]{
+  --ink:#f9f9f8; --graphite:#c8c8c4; --paper:#181818;
+  --muted:#8f8f8a; --line:rgba(249,249,248,.12); } }
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--font);
+  font-weight:400; line-height:1.6; -webkit-font-smoothing:antialiased; }
+a{ color:inherit; }
+.wrap{ max-width:760px; margin:0 auto; padding:0 clamp(20px,5vw,48px); }
+
+/* ---------- nav ---------- */
+.nav{ position:sticky; top:0; z-index:20; display:flex; justify-content:space-between;
+  align-items:center; gap:16px; padding:18px clamp(20px,5vw,48px);
+  background:var(--paper); border-bottom:1px solid var(--line); }
+.brand{ font-weight:800; font-size:1.25rem; letter-spacing:-.035em; text-decoration:none; }
+.brand .dot{ color:var(--red); }
+.navlinks{ display:flex; gap:clamp(14px,3vw,28px); font-size:.8rem; }
+.navlinks a{ text-decoration:none; color:var(--muted); }
+.navlinks a:hover{ color:var(--ink); }
+@media(max-width:640px){ .navlinks{ display:none; } }
+.tbtn{ appearance:none; font:inherit; font-size:.75rem; font-weight:700; letter-spacing:.02em;
+  background:none; color:var(--ink); border:1.5px solid var(--line); padding:7px 12px; cursor:pointer; }
+.tbtn:hover{ border-color:var(--red); color:var(--red); }
+
+/* ---------- hero ---------- */
+.hero{ padding:clamp(50px,9vh,90px) 0 10px; }
+.eyebrow{ font-size:.7rem; text-transform:uppercase; letter-spacing:.2em; color:var(--muted);
+  margin:0 0 16px; }
+.eyebrow .num{ color:var(--red); font-weight:700; }
+h1{ font-weight:800; font-size:clamp(2.6rem,7vw,4.4rem); line-height:.94; letter-spacing:-.045em;
+  margin:0 0 20px; }
+h1 .dot{ color:var(--red); }
+.lede{ font-size:clamp(1rem,1.5vw,1.2rem); color:var(--graphite); max-width:46ch; margin:0; }
+
+/* ---------- sections ---------- */
+section{ padding:clamp(44px,7vh,72px) 0 0; }
+h2{ font-weight:700; font-size:clamp(1.4rem,2.6vw,1.9rem); letter-spacing:-.02em;
+  line-height:1.15; margin:0 0 8px; }
+h3{ font-weight:700; font-size:1rem; margin:26px 0 6px; }
+p{ color:var(--graphite); max-width:60ch; margin:0 0 14px; }
+.hint{ font-size:.85rem; color:var(--muted); max-width:56ch; }
+
+/* ---------- the button ---------- */
+.drop{ margin:26px 0 0; padding:clamp(28px,5vw,44px) clamp(20px,4vw,36px); border:1px solid var(--line);
+  text-align:center; background:
+    repeating-linear-gradient(-45deg, transparent 0 10px, rgba(219,56,70,.045) 10px 11px); }
+.bm{ display:inline-block; font-weight:800; font-size:1.05rem; letter-spacing:-.02em; text-decoration:none;
+  color:var(--paper); background:var(--ink); padding:16px 28px; cursor:grab; border:1.5px solid var(--ink); }
+.bm .dot{ color:var(--red); }
+.bm:hover{ background:var(--red); border-color:var(--red); color:#fff; }
+.bm:hover .dot{ color:#fff; }
+.bm:active{ cursor:grabbing; }
+[data-theme="dark"] .bm{ color:var(--ink); background:transparent; }
+[data-theme="dark"] .bm:hover{ background:var(--red); color:#fff; }
+@media (prefers-color-scheme:dark){ [data-theme="auto"] .bm{ color:#f9f9f8; background:transparent; border-color:#f9f9f8; }
+  [data-theme="auto"] .bm:hover{ background:#db3846; border-color:#db3846; color:#fff; } }
+.drop .hint{ margin:16px auto 0; }
+.size{ font-size:.66rem; text-transform:uppercase; letter-spacing:.15em; color:var(--muted);
+  font-weight:700; margin-top:10px; }
+
+/* ---------- steps ---------- */
+ol.steps{ list-style:none; counter-reset:st; margin:22px 0 0; padding:0; }
+ol.steps > li{ counter-increment:st; position:relative; padding-left:44px; margin-bottom:26px; }
+ol.steps > li::before{ content:counter(st,decimal-leading-zero); position:absolute; left:0; top:2px;
+  font-size:.72rem; font-weight:700; letter-spacing:.1em; color:var(--red); }
+ol.steps h3{ margin:0 0 6px; }
+ol.steps p{ margin:0; }
+
+/* ---------- verdicts ---------- */
+.verdicts{ display:grid; gap:1px; background:var(--line); border:1px solid var(--line); margin:20px 0 0; }
+.verdicts > div{ background:var(--paper); padding:16px 18px; display:grid; grid-template-columns:3px 1fr; gap:14px; }
+.verdicts .bar{ background:var(--ink); }
+.verdicts .bar.red{ background:var(--red); }
+.verdicts .bar.grey{ background:var(--muted); }
+.verdicts strong{ display:block; font-size:.95rem; margin-bottom:2px; }
+.verdicts p{ font-size:.86rem; margin:0; }
+
+pre{ margin:14px 0 0; padding:16px 18px; overflow-x:auto; background:var(--ink); color:var(--paper);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.76rem; line-height:1.8; }
+[data-theme="dark"] pre{ background:#0e0e0e; color:#f2f2f0; border:1px solid var(--line); }
+@media (prefers-color-scheme:dark){ [data-theme="auto"] pre{ background:#0e0e0e; color:#f2f2f0; border:1px solid rgba(249,249,248,.12); } }
+pre b{ color:#ff8a94; font-weight:700; }
+pre#raw{ white-space:pre-wrap; word-break:break-all; max-height:120px; }
+[data-theme="dark"] code{ background:rgba(255,138,148,.14); color:#ff8a94; }
+@media (prefers-color-scheme:dark){ [data-theme="auto"] code{ background:rgba(255,138,148,.14); color:#ff8a94; } }
+code{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.85em;
+  background:rgba(219,56,70,.09); color:#a5252f; padding:1px 5px; }
+table{ width:100%; border-collapse:collapse; font-size:.85rem; margin:16px 0 0; }
+th{ text-align:left; font-size:.66rem; text-transform:uppercase; letter-spacing:.15em;
+  color:var(--muted); font-weight:700; padding:0 14px 9px 0; border-bottom:1px solid var(--line); }
+td{ padding:11px 14px 11px 0; border-bottom:1px solid var(--line); color:var(--graphite); vertical-align:top; }
+td strong{ color:var(--ink); }
+.tablewrap{ overflow-x:auto; }
+.note{ margin:20px 0 0; padding:16px 18px; border-left:3px solid var(--red);
+  background:rgba(219,56,70,.05); font-size:.9rem; color:var(--graphite); }
+.note strong{ color:var(--ink); }
+.btn{ appearance:none; cursor:pointer; font-family:var(--font); font-weight:700; font-size:.8rem;
+  letter-spacing:.04em; color:var(--paper); background:var(--ink); border:1.5px solid var(--ink); padding:10px 18px; margin-top:12px; }
+.btn:hover{ background:var(--red); border-color:var(--red); color:#fff; }
+[data-theme="dark"] .btn{ color:var(--ink); background:transparent; }
+@media (prefers-color-scheme:dark){ [data-theme="auto"] .btn{ color:#f9f9f8; background:transparent; border-color:#f9f9f8; } }
+footer{ margin-top:70px; border-top:1px solid var(--line); padding:26px 0 60px;
+  font-size:.8rem; color:var(--muted); }
+footer a{ color:var(--muted); }
+:focus-visible{ outline:2px solid var(--red); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#top">kalby<span class="dot">.</span>check</a>
+  <span class="navlinks">
+    <a href="#get">get it</a>
+    <a href="#how">how it works</a>
+    <a href="#sees">what it sees</a>
+    <a href="#fix">the fix</a>
+  </span>
+  <button class="tbtn" id="theme">dark / light</button>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero" id="top">
+    <p class="eyebrow"><span class="num">—</span> EU AI Act, Article 50</p>
+    <h1>Is your AI notice there<span class="dot">?</span></h1>
+    <p class="lede">Article 50 says visitors must be told when they are talking to an AI
+    system. This checks whether your own site does — in your own browser, on your own
+    page. Nothing is sent anywhere.</p>
+  </header>
+
+  <section id="get">
+    <p class="eyebrow"><span class="num">01</span> Get it</p>
+    <h2>One button. Drag it to your bookmarks bar.</h2>
+    <p>It is a bookmarklet: a bookmark that runs a small script on whatever page you are
+    looking at. Nothing to install, nothing to sign up for.</p>
+
+    <div class="drop">
+      <a class="bm" href="javascript:%2F*!%0A%20*%20Kalby%20Check%20v1.0.0%20%E2%80%94%20the%20no-server%20Article%2050%20checker.%0A%20*%20https%3A%2F%2Fgithub.com%2Fkalbydot%2Fkalby.check%20%20%20MIT%20licence%2C%20see%20LICENSE%0A%20*%0A%20*%20Runs%20entirely%20in%20the%20site%20owner's%20own%20browser%2C%20on%20their%20own%20site.%20Nothing%20is%0A%20*%20sent%20anywhere%20unless%20they%20press%20%22share%20result%22.%20There%20is%20no%20backend%2C%20so%20there%0A%20*%20is%20no%20SSRF%20surface%2C%20no%20evidence%20store%2C%20no%20retention%20schedule%20and%20no%20scanning%0A%20*%20of%20anyone%20else's%20website.%0A%20*%0A%20*%20The%20honest%20limitation%2C%20stated%20up%20front%20because%20it%20decides%20what%20this%20can%20and%0A%20*%20cannot%20claim%3A%20hosted%20chat%20widgets%20(Intercom%2C%20Zendesk%2C%20Tidio%2C%20Crisp%2C%20HubSpot%E2%80%A6)%0A%20*%20render%20inside%20a%20CROSS-ORIGIN%20iframe.%20Same-origin%20policy%20means%20this%20script%0A%20*%20cannot%20read%20their%20text%20%E2%80%94%20no%20amount%20of%20cleverness%20changes%20that%2C%20it%20is%20the%0A%20*%20browser's%20security%20model%20working%20correctly.%20For%20those%2C%20the%20tool%20identifies%0A%20*%20the%20vendor%20and%20hands%20the%20judgement%20to%20the%20person%2C%20who%20can%20simply%20look.%0A%20*%2F%0A!function()%7B%22use%20strict%22%3Bvar%20e%3D%22kalby-check-panel%22%3Bif(document.getElementById(e))document.getElementById(e).remove()%3Belse%7Bvar%20t%3D%5B%22artificial%20intelligence%22%2C%22ai%20assistant%22%2C%22ai%20agent%22%2C%22ai%20system%22%2C%22i%20am%20an%20ai%22%2C%22i'm%20an%20ai%22%2C%22automated%20assistant%22%2C%22chatbot%22%2C%22kunstmatige%20intelligentie%22%2C%22ai-assistent%22%2C%22ai-systeem%22%2C%22k%C3%BCnstliche%20intelligenz%22%2C%22kunstliche%20intelligenz%22%2C%22ki-assistent%22%2C%22ki-system%22%2C%22intelligence%20artificielle%22%2C%22agent%20conversationnel%22%2C%22inteligencia%20artificial%22%2C%22intelligenza%20artificiale%22%2C%22intelig%C3%AAncia%20artificial%22%2C%22sztuczna%20inteligencja%22%2C%22sztucznej%20inteligencji%22%2C%22artificiell%20intelligens%22%2C%22kunstig%20intelligens%22%2C%22teko%C3%A4ly%22%2C%22um%C4%9Bl%C3%A1%20inteligence%22%2C%22um%C4%9Blou%20inteligenc%C3%AD%22%2C%22umel%C3%A1%20inteligencia%22%2C%22umetna%20inteligenca%22%2C%22umjetna%20inteligencija%22%2C%22mesters%C3%A9ges%20intelligencia%22%2C%22inteligen%C8%9B%C4%83%20artificial%C4%83%22%2C%22inteligenta%20artificiala%22%2C%22tehisintellekt%22%2C%22dirbtinis%20intelektas%22%2C%22dirbtinio%20intelekto%22%2C%22m%C4%81ksl%C4%ABgais%20intelekts%22%2C%22m%C4%81ksl%C4%ABg%C4%81%20intelekta%22%2C%22intleacht%20shaorga%22%2C%22intelli%C4%A1enza%20artifi%C4%8Bjali%22%2C%22%CF%84%CE%B5%CF%87%CE%BD%CE%B7%CF%84%CE%AE%20%CE%BD%CE%BF%CE%B7%CE%BC%CE%BF%CF%83%CF%8D%CE%BD%CE%B7%22%2C%22%CF%84%CE%B5%CF%87%CE%BD%CE%B7%CF%84%CE%AE%CF%82%20%CE%BD%CE%BF%CE%B7%CE%BC%CE%BF%CF%83%CF%8D%CE%BD%CE%B7%CF%82%22%2C%22%D0%B8%D0%B7%D0%BA%D1%83%D1%81%D1%82%D0%B2%D0%B5%D0%BD%20%D0%B8%D0%BD%D1%82%D0%B5%D0%BB%D0%B5%D0%BA%D1%82%22%5D%2Ci%3D%5B%22virtual%20assistant%22%2C%22digital%20assistant%22%2C%22virtuele%20assistent%22%2C%22digitale%20assistent%22%2C%22assistant%20virtuel%22%2C%22asistente%20virtual%22%2C%22assistente%20virtuale%22%2C%22virtueller%20assistent%22%2C%22digitaler%20assistent%22%2C%22wirtualny%20asystent%22%2C%22virtuel%20assistent%22%2C%22virtuell%20assistent%22%2C%22virtuaalinen%20avustaja%22%2C%22asistent%20virtual%22%2C%22virtu%C3%A1lis%20asszisztens%22%2C%22powered%20by%20ai%22%2C%22ai-powered%22%2C%22ai%20powered%22%5D%2Cn%3D!1%3Btry%7Bn%3D!(!window.matchMedia%7C%7C!window.matchMedia(%22(prefers-color-scheme%3A%20dark)%22).matches)%7Dcatch(e)%7B%7Dvar%20o%2Ca%2Cs%3Dn%3F%22%23f9f9f8%22%3A%22%23181818%22%2Cr%3Dn%3F%22%23181818%22%3A%22%23f9f9f8%22%2Cl%3Dn%3F%22%23c8c8c4%22%3A%22%232e2f2f%22%2Cc%3Dn%3F%22%238f8f8a%22%3A%22%23706f6b%22%2Cd%3Dn%3F%22rgba(249%2C249%2C248%2C.16)%22%3A%22rgba(24%2C24%2C24%2C.14)%22%2Cp%3D%22%23db3846%22%2Cu%3D%22Work%20Sans%2CHelvetica%20Neue%2CArial%2Csystem-ui%2Csans-serif%22%2Ch%3D%22all%3Ainitial%3Bposition%3Afixed%3Btop%3A16px%3Bright%3A16px%3Bz-index%3A2147483647%3Bwidth%3A400px%3Bmax-width%3Acalc(100vw%20-%2032px)%3Bmax-height%3Acalc(100vh%20-%2032px)%3Boverflow%3Aauto%3Bfont%3A14px%2F1.55%20%22%2Bu%2B%22%3Bcolor%3A%22%2Bs%2B%22%3Bbackground%3A%22%2Br%2B%22%3Bborder%3A1px%20solid%20%22%2Bd%2B%22%3Bbox-shadow%3A0%2012px%2040px%20rgba(0%2C0%2C0%2C.28)%3Bpadding%3A18px%2020px%3B%22%2Cf%3D(o%3Dfunction()%7Bvar%20e%3D%5B%5D%3Btry%7B(performance.getEntriesByType(%22resource%22)%7C%7C%5B%5D).forEach(function(t)%7Be.push(t.name)%7D)%7Dcatch(e)%7B%7Dreturn%5B%5D.forEach.call(document.scripts%2Cfunction(t)%7Bt.src%26%26e.push(t.src)%7D)%2C%5B%5D.forEach.call(document.querySelectorAll(%22iframe%5Bsrc%5D%22)%2Cfunction(t)%7Be.push(t.src)%7D)%2Ce.join(%22%5Cn%22)%7D()%2Ca%3D%5B%5D%2C%5B%7Bn%3A%22Intercom%22%2Cre%3A%2Fwidget%5C.intercom%5C.io%7Cjs%5C.intercomcdn%5C.com%2Fi%2Chosted%3A!0%7D%2C%7Bn%3A%22Zendesk%22%2Cre%3A%2Fstatic%5C.zdassets%5C.com%7Cwidget%5C.zendesk%5C.com%2Fi%2Chosted%3A!0%7D%2C%7Bn%3A%22Tidio%22%2Cre%3A%2Fcode%5C.tidio%5C.co%7Ctidiochat%5C.com%2Fi%2Chosted%3A!0%7D%2C%7Bn%3A%22Crisp%22%2Cre%3A%2Fclient%5C.crisp%5C.chat%2Fi%2Chosted%3A!0%7D%2C%7Bn%3A%22HubSpot%22%2Cre%3A%2Fjs%5C.hs-scripts%5C.com%7Cjs%5C.usemessages%5C.com%2Fi%2Chosted%3A!0%7D%2C%7Bn%3A%22Drift%22%2Cre%3A%2Fjs%5C.driftt%5C.com%7Cjs%5C.driftcdn%5C.com%2Fi%2Chosted%3A!0%7D%2C%7Bn%3A%22LiveChat%22%2Cre%3A%2Fcdn%5C.livechatinc%5C.com%2Fi%2Chosted%3A!0%7D%2C%7Bn%3A%22Tawk.to%22%2Cre%3A%2Fembed%5C.tawk%5C.to%2Fi%2Chosted%3A!0%7D%2C%7Bn%3A%22Botpress%22%2Cre%3A%2Fcdn%5C.botpress%5C.cloud%2Fi%2Chosted%3A!0%2Cai%3A!0%7D%2C%7Bn%3A%22Voiceflow%22%2Cre%3A%2Fcdn%5C.voiceflow%5C.com%2Fi%2Chosted%3A!0%2Cai%3A!0%7D%2C%7Bn%3A%22Chatbase%22%2Cre%3A%2Fchatbase%5C.co%2Fi%2Chosted%3A!0%2Cai%3A!0%7D%2C%7Bn%3A%22Kalby%20Disclose%22%2Cre%3A%2Fkalby%5B-.%5Ddisclose%7Cdisclose(%5C.min)%3F%5C.js%7Ccdn%5C.kalby%5C.eu%2Fi%2Chosted%3A!1%2Ckalby%3A!0%7D%5D.forEach(function(e)%7Be.re.test(o)%26%26a.push(e)%7D)%2Ca)%3B%22object%22!%3Dtypeof%20window.KalbyDisclose%7C%7Cf.some(function(e)%7Breturn%20e.kalby%7D)%7C%7Cf.push(%7Bn%3A%22Kalby%20Disclose%22%2Chosted%3A!1%2Ckalby%3A!0%7D)%3Bvar%20g%3Df.filter(function(e)%7Breturn%20e.kalby%7D)%5B0%5D%2Cm%3Df.filter(function(e)%7Breturn%20e.hosted%7D)%2Cb%3Df.map(function(e)%7Breturn%20e.n%7D).join(%22%2C%20%22)%7C%7C%22none%20detected%22%2Cy%3Ddocument.querySelectorAll(%22%5Bdata-ai-generated%5D%22).length%2Cx%3Ddocument.querySelector(%22%5Baria-label*%3D'chat'%20i%5D%5Brole%3D'button'%5D%2C%20button%5Bclass*%3D'chat'%20i%5D%2C%20%5Bclass*%3D'launcher'%20i%5D%22)%3Bif(x%26%260%3D%3D%3Dm.length)%7Btry%7Bx.click()%7Dcatch(e)%7B%7Dk(%7Btone%3A%22info%22%2Chead%3A%22Opening%20your%20chat%20widget%E2%80%A6%22%2Cbody%3A%22One%20moment.%22%7D)%2CsetTimeout(j%2C1400)%7Delse%20j()%7Dfunction%20v(e%2Ct%2Ci)%7Bvar%20n%3Ddocument.createElement(e)%3Breturn%20t%26%26n.setAttribute(%22style%22%2Ct)%2Cnull!%3Di%26%26(n.innerHTML%3Di)%2Cn%7Dfunction%20w(e)%7Breturn%20String(null%3D%3De%3F%22%22%3Ae).replace(%2F%5B%26%3C%3E%22%5D%2Fg%2Cfunction(e)%7Breturn%7B%22%26%22%3A%22%26amp%3B%22%2C%22%3C%22%3A%22%26lt%3B%22%2C%22%3E%22%3A%22%26gt%3B%22%2C'%22'%3A%22%26quot%3B%22%7D%5Be%5D%7D)%7Dfunction%20k(t)%7Bvar%20i%3Ddocument.getElementById(e)%3Bi%26%26i.remove()%3Bvar%20o%3Dv(%22div%22%2Ch)%3Bo.id%3De%3Bvar%20a%3D%22ok%22%3D%3D%3Dt.tone%3Fs%3A%22info%22%3D%3D%3Dt.tone%3Fc%3Ap%3Bif(o.appendChild(v(%22div%22%2C%22display%3Aflex%3Bjustify-content%3Aspace-between%3Balign-items%3Abaseline%3Bmargin-bottom%3A12px%3B%22%2C%22%3Cspan%20style%3D'font%3A800%2015px%2F1%20%22%2Bu%2B%22%3Bletter-spacing%3A-.03em%3Bcolor%3A%22%2Bs%2B%22'%3Ekalby%3Cspan%20style%3D'color%3A%22%2Bp%2B%22'%3E.%3C%2Fspan%3Echeck%3C%2Fspan%3E%3Cspan%20style%3D'font%3A700%2010px%2F1%20%22%2Bu%2B%22%3Bletter-spacing%3A.18em%3Btext-transform%3Auppercase%3Bcolor%3A%22%2Bc%2B%22'%3Earticle%2050%3C%2Fspan%3E%22))%2Co.appendChild(v(%22div%22%2C%22border-left%3A3px%20solid%20%22%2Ba%2B%22%3Bpadding%3A2px%200%202px%2014px%3Bmargin-bottom%3A14px%3B%22%2C%22%3Cdiv%20style%3D'font%3A700%2016px%2F1.25%20%22%2Bu%2B%22%3Bletter-spacing%3A-.015em%3Bcolor%3A%22%2Bs%2B%22%3Bmargin-bottom%3A5px'%3E%22%2Bw(t.head)%2B%22%3C%2Fdiv%3E%3Cdiv%20style%3D'font-size%3A13.5px%3Bcolor%3A%22%2Bl%2B%22'%3E%22%2Bt.body%2B%22%3C%2Fdiv%3E%22))%2Ct.rows%26%26t.rows.length)%7Bvar%20f%3D%22%3Ctable%20style%3D'width%3A100%25%3Bborder-collapse%3Acollapse%3Bfont-size%3A13px'%3E%22%3Bt.rows.forEach(function(e)%7Bf%2B%3D%22%3Ctr%3E%3Ctd%20style%3D'padding%3A7px%2010px%207px%200%3Bcolor%3A%22%2Bc%2B%22%3Bvertical-align%3Atop%3Bborder-bottom%3A1px%20solid%20%22%2Bd%2B%22'%3E%22%2Bw(e%5B0%5D)%2B%22%3C%2Ftd%3E%3Ctd%20style%3D'padding%3A7px%200%3Bfont-weight%3A700%3Bcolor%3A%22%2Bs%2B%22%3Bborder-bottom%3A1px%20solid%20%22%2Bd%2B%22'%3E%22%2Bw(e%5B1%5D)%2B%22%3C%2Ftd%3E%3C%2Ftr%3E%22%7D)%2Co.appendChild(v(%22div%22%2C%22margin-bottom%3A12px%22%2Cf%2B%22%3C%2Ftable%3E%22))%7Dt.quote%26%26o.appendChild(v(%22div%22%2C%22border-left%3A2px%20solid%20%22%2Bd%2B%22%3Bpadding%3A4px%200%204px%2012px%3Bmargin%3A0%200%2014px%3Bfont-size%3A13px%3Bcolor%3A%22%2Bc%2B%22%3Bwhite-space%3Apre-wrap%3Bmax-height%3A120px%3Boverflow%3Aauto%3B%22%2Cw(t.quote.slice(0%2C400))))%2Ct.fix%26%26o.appendChild(v(%22div%22%2C%22border%3A1px%20solid%20%22%2Bd%2B%22%3Bpadding%3A12px%2014px%3Bmargin-bottom%3A12px%3Bfont-size%3A13px%22%2C%22%3Cdiv%20style%3D'font%3A700%2010px%2F1%20%22%2Bu%2B%22%3Bletter-spacing%3A.16em%3Btext-transform%3Auppercase%3Bcolor%3A%22%2Bp%2B%22%3Bmargin-bottom%3A8px'%3EThe%20free%20fix%3C%2Fdiv%3E%3Ccode%20style%3D'display%3Ablock%3Bbackground%3A%22%2B(n%3F%22%230e0e0e%22%3A%22%23181818%22)%2B%22%3Bcolor%3A%23f2f2f0%3Bpadding%3A10px%2012px%3Bfont%3A11.5px%2F1.6%20ui-monospace%2CSFMono-Regular%2CMenlo%2CConsolas%2Cmonospace%3Boverflow-x%3Aauto%3Bwhite-space%3Apre'%3E%26lt%3Bscript%20src%3D%5C%22https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fkalbydot%2Fkalby.disclose%401.0.0%2Fsrc%2Fkalby-disclose.js%5C%22%5Cn%20%20%20%20%20%20%20%20data-mode%3D%5C%22both%5C%22%20data-lang%3D%5C%22auto%5C%22%26gt%3B%26lt%3B%2Fscript%26gt%3B%3C%2Fcode%3E%3Ca%20href%3D'https%3A%2F%2Fkalbydot.github.io%2Fkalby.disclose%2F'%20target%3D'_blank'%20rel%3D'noopener'%20style%3D'color%3A%22%2Bs%2B%22%3Bfont-size%3A12.5px%3Bfont-weight%3A700%3Bdisplay%3Ainline-block%3Bmargin-top%3A9px'%3EDemo%20%26amp%3B%20install%20guide%20%26rarr%3B%3C%2Fa%3E%22))%3Bvar%20g%3Dv(%22div%22%2C%22display%3Aflex%3Bgap%3A8px%3Bmargin-top%3A4px%3Bflex-wrap%3Awrap%22)%2Cm%3Dv(%22button%22%2C%22font%3A700%2012px%20%22%2Bu%2B%22%3Bletter-spacing%3A.03em%3Bpadding%3A8px%2014px%3Bborder%3A1.5px%20solid%20%22%2Bd%2B%22%3Bbackground%3Atransparent%3Bcolor%3A%22%2Bs%2B%22%3Bcursor%3Apointer%22%2C%22Close%22)%3Bif(m.onclick%3Dfunction()%7Bo.remove()%7D%2Cg.appendChild(m)%2Ct.share)%7Bvar%20b%3Dv(%22button%22%2C%22font%3A700%2012px%20%22%2Bu%2B%22%3Bletter-spacing%3A.03em%3Bpadding%3A8px%2014px%3Bborder%3A1.5px%20solid%20%22%2Bs%2B%22%3Bbackground%3A%22%2Bs%2B%22%3Bcolor%3A%22%2Br%2B%22%3Bcursor%3Apointer%22%2C%22Copy%20result%22)%3Bb.onclick%3Dfunction()%7Bvar%20e%3DJSON.stringify(t.share%2Cnull%2C1)%3Btry%7Bnavigator.clipboard.writeText(e)%2Cb.textContent%3D%22Copied%22%7Dcatch(e)%7Bb.textContent%3D%22Clipboard%20blocked%22%7D%7D%2Cg.appendChild(b)%7Do.appendChild(g)%2Co.appendChild(v(%22div%22%2C%22margin-top%3A12px%3Bfont-size%3A11.5px%3Bcolor%3A%22%2Bc%2B%22%3Bline-height%3A1.45%22%2C%22Runs%20only%20in%20your%20browser%20on%20this%20page.%20Nothing%20is%20sent%20anywhere.%20Not%20legal%20advice%20%E2%80%94%20Article%2050%20does%20not%20require%20a%20notice%20where%20the%20situation%20is%20already%20obvious%20to%20a%20reasonably%20well-informed%20person.%22))%2Cdocument.body.appendChild(o)%7Dfunction%20j()%7Bvar%20n%2Co%2Ca%2Cs%3D(n%3D%5B%5D%2Co%3D%7B%7D%2C%5B%22%5Bclass*%3D'chat'%20i%5D%22%2C%22%5Bid*%3D'chat'%20i%5D%22%2C%22%5Bclass*%3D'messenger'%20i%5D%22%2C%22%5Brole%3D'dialog'%5D%5Baria-label*%3D'chat'%20i%5D%22%2C%22%5Bclass*%3D'bot'%20i%5D%22%5D.forEach(function(t)%7Bvar%20i%3Btry%7Bi%3Ddocument.querySelectorAll(t)%7Dcatch(e)%7Breturn%7D%5B%5D.forEach.call(i%2Cfunction(t)%7Bif(!t.closest%7C%7C!t.closest(%22%23%22%2Be))%7Bvar%20i%3D(t.innerText%7C%7C%22%22).trim()%3Bi%26%26i.length%3E8%26%26i.length%3C1200%26%26!o%5Bi%5D%26%26(o%5Bi%5D%3D1%2Cn.push(i))%7D%7D)%7D)%2C%5B%5D.forEach.call(document.querySelectorAll(%22iframe%22)%2Cfunction(e)%7Btry%7Bvar%20t%3De.contentDocument%3Bif(!t)return%3Bvar%20i%3D(t.body.innerText%7C%7C%22%22).trim()%3Bi%26%26!o%5Bi%5D%26%26(o%5Bi%5D%3D1%2Cn.push(i))%7Dcatch(e)%7B%7D%7D)%2Cn.join(%22%5Cn---%5Cn%22).slice(0%2C4e3))%2Cr%3D(a%3D0%2C%5B%5D.forEach.call(document.querySelectorAll(%22iframe%22)%2Cfunction(e)%7Btry%7Bif(e.contentDocument)return%7Dcatch(e)%7B%7D%2Fchat%7Cmessenger%7Cwidget%7Cintercom%7Czendesk%7Ctidio%7Ccrisp%7Cdrift%7Ctawk%7Chubspot%2Fi.test((e.src%7C%7C%22%22)%2B%22%20%22%2B(e.title%7C%7C%22%22)%2B%22%20%22%2B(e.id%7C%7C%22%22))%26%26a%2B%2B%7D)%2Ca)%2Cl%3Dfunction(e)%7Bvar%20n%3D(e%7C%7C%22%22).toLowerCase()%2Co%3Dt.filter(function(e)%7Breturn%20n.indexOf(e)%3E-1%7D)%5B0%5D%2Ca%3Di.filter(function(e)%7Breturn%20n.indexOf(e)%3E-1%7D)%5B0%5D%3Breturn%20o%3F%7Bv%3A%22yes%22%2Cq%3Ao%7D%3Aa%3F%7Bv%3A%22borderline%22%2Cq%3Aa%7D%3A%7Bv%3A%22no%22%2Cq%3A%22%22%7D%7D(s)%2Cc%3D%5B%5B%22Chat%20vendor%22%2Cb%5D%2C%5B%22AI-marked%20content%22%2Cy%3Fy%2B%22%20element(s)%22%3A%22none%22%5D%5D%2Cd%3D%7Burl%3Alocation.href%2Cvendors%3Ab%2Creadable%3A!!s%2CcrossOriginFrames%3Ar%2Cverdict%3Al.v%2Cevidence%3Al.q%2Cgreeting%3As.slice(0%2C500)%2CcheckedAt%3A(new%20Date).toISOString()%2Ctool%3A%22kalby.check%201.0.0%22%7D%3Breturn%20g%3Fk(%7Btone%3A%22ok%22%2Chead%3A%22Kalby%20Disclose%20is%20installed%22%2B(%22object%22%3D%3Dtypeof%20window.KalbyDisclose%26%26window.KalbyDisclose.version%3F%22%20(v%22%2Bwindow.KalbyDisclose.version%2B%22)%22%3A%22%22)%2Cbody%3A%22The%20widget%20is%20present%2C%20so%20the%20notice%20is%20being%20shown%20in%20the%20visitor's%20language.%20Nothing%20to%20do.%22%2Crows%3Ac%2Cshare%3Ad%7D)%3As%7C%7C!r%26%26!m.length%3Ff.length%7C%7Cs%7C%7Cr%3F%22yes%22%3D%3D%3Dl.v%3Fk(%7Btone%3A%22ok%22%2Chead%3A%22Disclosure%20found%22%2Cbody%3A%22The%20widget%20states%20that%20visitors%20are%20interacting%20with%20an%20AI%20system%20before%20they%20type.%20That%20is%20what%20Article%2050(1)%20asks%20for.%22%2Crows%3Ac%2Cquote%3Al.q%2Cshare%3Ad%7D)%3A%22borderline%22%3D%3D%3Dl.v%3Fk(%7Btone%3A%22warn%22%2Chead%3A%22Unclear%20disclosure%22%2Cbody%3A%22Found%20%26ldquo%3B%3Cb%3E%22%2Bw(l.q)%2B%22%3C%2Fb%3E%26rdquo%3B.%20Naming%20a%20product%20is%20not%20the%20same%20as%20telling%20someone%20they%20are%20talking%20to%20an%20AI%20system.%22%2Crows%3Ac%2Cquote%3As%2Cfix%3A!0%2Cshare%3Ad%7D)%3Ak(%7Btone%3A%22bad%22%2Chead%3A%22No%20disclosure%20found%22%2Cbody%3A%22A%20widget%20is%20present%20and%20the%20text%20it%20shows%20contains%20no%20statement%20that%20a%20visitor%20is%20talking%20to%20an%20AI.%20If%20a%20person%20answers%20these%20chats%2C%20Article%2050(1)%20does%20not%20apply%20and%20there%20is%20nothing%20to%20fix.%22%2Crows%3Ac%2Cquote%3As%2Cfix%3A!0%2Cshare%3Ad%7D)%3Ak(%7Btone%3A%22info%22%2Chead%3A%22No%20chat%20widget%20found%20on%20this%20page%22%2Cbody%3A%22If%20your%20assistant%20lives%20on%20another%20page%20or%20loads%20only%20for%20signed-in%20users%2C%20open%20that%20page%20and%20run%20the%20check%20there.%22%2Crows%3Ac%2Cfix%3A!1%2Cshare%3Ad%7D)%3Ak(%7Btone%3A%22warn%22%2Chead%3A%22Widget%20found%2C%20but%20its%20text%20is%20sealed%20off%22%2Cbody%3A%22Your%20widget%20runs%20in%20a%20cross-origin%20frame%2C%20so%20this%20tool%20cannot%20read%20it%20%E2%80%94%20that%20is%20your%20browser's%20security%20model%20doing%20its%20job%2C%20not%20a%20bug.%20%3Cb%3EOpen%20the%20chat%20yourself%20and%20read%20the%20first%20message.%3C%2Fb%3E%20If%20it%20does%20not%20say%20you%20are%20talking%20to%20an%20AI%2C%20and%20the%20assistant%20is%20automated%2C%20you%20need%20a%20notice.%22%2Crows%3Ac.concat(%5B%5B%22Sealed%20frames%22%2Cr%7C%7Cm.length%5D%5D)%2Cfix%3A!0%2Cshare%3Ad%7D)%7D%7D()%3B" onclick="return false" draggable="true"
+         title="Drag me to your bookmarks bar">kalby<span class="dot">.</span>check</a>
+      <p class="hint">Drag this button onto your bookmarks bar. If the bar is hidden, press
+      <code>Ctrl</code>+<code>Shift</code>+<code>B</code> (or <code>⌘</code>+<code>Shift</code>+<code>B</code> on a Mac) to show it.</p>
+      <p class="size">self-contained · <span id="bm-size">10.7 kB</span> · no network</p>
+    </div>
+    <p class="hint" style="margin-top:14px">Clicking the button here does nothing on purpose:
+    it needs to run on <em>your</em> site, not on this page.</p>
+  </section>
+
+  <section id="how">
+    <p class="eyebrow"><span class="num">02</span> How it works</p>
+    <h2>Three clicks, and an honest answer.</h2>
+    <ol class="steps">
+      <li><h3>Open your own website</h3>
+        <p>Go to the page where your chat assistant lives — usually the home page, sometimes a
+        support or contact page.</p></li>
+      <li><h3>Click the bookmark</h3>
+        <p>A panel appears in the top-right corner. If your chat has a launcher button, the
+        check presses it first, the way a visitor would, so the greeting can be read.</p></li>
+      <li><h3>Read the verdict</h3>
+        <p>One of five results, below. Click the bookmark again to close the panel.</p></li>
+    </ol>
+
+    <div class="verdicts" aria-label="Possible results">
+      <div><span class="bar"></span><div><strong>Disclosure found</strong>
+        <p>The widget states that visitors are interacting with an AI system before they type.
+        That is what Article 50(1) asks for.</p></div></div>
+      <div><span class="bar red"></span><div><strong>No disclosure found</strong>
+        <p>A widget is present and its visible text contains no such statement. If a human
+        answers these chats, Article 50(1) does not apply and there is nothing to fix.</p></div></div>
+      <div><span class="bar red"></span><div><strong>Unclear disclosure</strong>
+        <p>Words like “virtual assistant” or “powered by AI” were found. Naming a product is
+        not the same as telling someone they are talking to an AI system.</p></div></div>
+      <div><span class="bar red"></span><div><strong>Widget found, but its text is sealed off</strong>
+        <p>Hosted widgets run in a frame the browser will not let any script read. The check
+        names the vendor and asks you to open the chat and read the first message yourself.</p></div></div>
+      <div><span class="bar grey"></span><div><strong>No chat widget found on this page</strong>
+        <p>If your assistant lives elsewhere, or loads only for signed-in users, open that
+        page and run the check there. If Kalby Disclose is installed, the check says so and stops.</p></div></div>
+    </div>
+  </section>
+
+  <section id="sees">
+    <p class="eyebrow"><span class="num">03</span> What it sees</p>
+    <h2>Everything on your page, and nothing beyond it.</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Your setup</th><th>What you get</th></tr>
+      <tr><td>Widget built into your own site</td>
+          <td><strong>A full answer.</strong> It reads the greeting and judges it against disclosure
+          phrasings in all 24 official EU languages.</td></tr>
+      <tr><td>Hosted widget (Intercom, Zendesk, Tidio, Crisp, HubSpot, Drift, LiveChat, Tawk.to…)</td>
+          <td><strong>Vendor identified, text unreadable.</strong> The check says so plainly and hands
+          the judgement to you.</td></tr>
+      <tr><td>AI chatbot platform (Botpress, Voiceflow, Chatbase…)</td>
+          <td>Same as hosted — with the note that these are AI systems by design, so a notice is
+          almost certainly needed.</td></tr>
+      <tr><td>Kalby Disclose already installed</td>
+          <td>Confirms it, with the version, and stops bothering you.</td></tr>
+    </table></div>
+    <div class="note"><strong>Why the sealed-off case exists.</strong> Hosted widgets render inside a
+    <em>cross-origin frame</em>, and your browser deliberately walls that off from the surrounding
+    page. That is the same-origin policy protecting you; no browser tool can get around it, and
+    one that claimed to would be lying. In that case the check tells you what it could not see
+    rather than guessing. You know your own setup better than any scanner does.</div>
+
+    <h3>Nothing leaves your browser</h3>
+    <p>There is no server behind this. The check reads the page you are already looking at, in
+    the browser you are already using, and shows you the answer. No account, no upload, no logs,
+    nothing stored. The <em>Copy result</em> button puts a small text summary on your clipboard
+    for your own records — that is the only way anything gets out, and you press it.</p>
+    <p class="hint">The test suite fails if the bookmarklet makes even one network request.</p>
+  </section>
+
+  <section id="manual">
+    <p class="eyebrow"><span class="num">04</span> Manual install</p>
+    <h2>If dragging is awkward.</h2>
+    <p>On a phone, or in a browser without a bookmarks bar: create a bookmark by hand, name it
+    <code>kalby.check</code>, and paste this as its address.</p>
+    <pre id="raw">javascript:%2F*!%0A%20*%20Kalby%20Check%20v1.0.0%20%E2%80%94%20the%20no-server%20Article%2050%20checker.%0A%20*%20https%3A%2F%2Fgithub.com%2Fkalbydot%2Fkalby.ch…</pre>
+    <button class="btn" id="copy">copy the full address</button>
+  </section>
+
+  <section id="fix">
+    <p class="eyebrow"><span class="num">05</span> The fix</p>
+    <h2>If you need the notice, it is free too.</h2>
+    <p><strong>kalby.disclose</strong> adds the Article 50 notice in all 24 official EU languages,
+    automatically, and labels AI-generated content. One line before <code>&lt;/body&gt;</code>,
+    no dependencies, 7&nbsp;kB.</p>
+<pre>&lt;script src="https://cdn.jsdelivr.net/gh/kalbydot/kalby.disclose@1.0.0/src/kalby-disclose.js"
+        <b>data-mode</b>="both" <b>data-lang</b>="auto"&gt;&lt;/script&gt;</pre>
+    <p style="margin-top:14px"><a href="https://kalbydot.github.io/kalby.disclose/">Live demo and install guide, including WordPress →</a></p>
+  </section>
+
+  <footer>
+    <p style="max-width:none">This tells you what a script saw on your page. It is not legal advice and
+    not a certificate of compliance — Article 50 does not require a notice where the situation is
+    already obvious to a reasonably well-informed person.</p>
+    <p style="max-width:none">Free and open source · <a href="https://github.com/kalbydot/kalby.check">source on GitHub</a>
+    · MIT licence · a <a href="https://kalby.eu">kalby.</a> tool</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var h = document.documentElement;
+  document.getElementById("theme").addEventListener("click", function(){
+    var dark = h.getAttribute("data-theme") === "dark" ||
+      (h.getAttribute("data-theme") === "auto" &&
+       window.matchMedia("(prefers-color-scheme: dark)").matches);
+    h.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+  var FULL = document.querySelector(".bm").getAttribute("href");
+  var b = document.getElementById("copy");
+  b.addEventListener("click", function(){
+    function done(t){ b.textContent = t; setTimeout(function(){ b.textContent = "copy the full address"; }, 2200); }
+    try { navigator.clipboard.writeText(FULL).then(function(){ done("copied"); }, function(){ done("select the text above and copy"); }); }
+    catch (e) { done("select the text above and copy"); }
+  });
+})();
+</script>
+</body>
+</html>

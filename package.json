@@ -1,0 +1,23 @@
+{
+  "name": "@kalbydot/kalby.check",
+  "version": "1.0.0",
+  "description": "Bookmarklet that checks your own website for the EU AI Act Article 50 AI-disclosure notice. Runs entirely in the browser; no server, no network requests.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node test/scenarios.mjs",
+    "lint": "node --check src/kalby-check.js && node scripts/check-es5.mjs src/kalby-check.js"
+  },
+  "keywords": ["eu-ai-act", "article-50", "ai-disclosure", "ai-transparency", "chatbot", "bookmarklet", "compliance"],
+  "author": "Kalby <hello@kalby.eu> (https://kalby.eu)",
+  "license": "MIT",
+  "homepage": "https://kalbydot.github.io/kalby.check/",
+  "repository": { "type": "git", "url": "git+https://github.com/kalbydot/kalby.check.git" },
+  "bugs": { "url": "https://github.com/kalbydot/kalby.check/issues" },
+  "devDependencies": {
+    "playwright": "^1.47.0",
+    "terser": "^5.31.0"
+  }
+}
