@@ -18,6 +18,6 @@
   "bugs": { "url": "https://github.com/kalbydot/kalby.check/issues" },
   "devDependencies": {
     "playwright": "^1.47.0",
-    "terser": "^5.31.0"
+    "terser": "^5.51.3"
   }
 }
